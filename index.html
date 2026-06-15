@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lost-life</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="desktop">
+    <div class="desktop-icon" data-open="readmeWindow" tabindex="0">
+      <div class="icon-face txt-icon">TXT</div>
+      <span>README.txt</span>
+    </div>
+
+    <div class="desktop-icon" data-open="recycleWindow" tabindex="0">
+      <div class="icon-face bin-icon">♻</div>
+      <span>回收站</span>
+    </div>
+
+    <div class="desktop-icon" data-open="dontOpenWindow" tabindex="0">
+      <div class="icon-face danger-icon">!</div>
+      <span>不要打开</span>
+    </div>
+
+    <div class="desktop-icon" data-open="beiaiWindow" tabindex="0">
+      <div class="icon-face exe-icon">EXE</div>
+      <span>北艾.exe</span>
+    </div>
+
+    <div class="desktop-icon" data-open="unnamedWindow" tabindex="0">
+      <div class="icon-face file-icon">♫</div>
+      <span>未命名工程</span>
+    </div>
+
+    <div class="desktop-icon" data-open="flWindow" tabindex="0">
+      <div class="icon-face fl-icon">FL</div>
+      <span>FL Studio 21</span>
+    </div>
+
+    <div id="startMenu" class="start-menu">
+      <div class="start-menu-header">lost-life</div>
+      <button data-open="readmeWindow">README</button>
+      <button data-open="beiaiWindow">北艾.exe</button>
+      <button data-open="unnamedWindow">未命名工程</button>
+      <button data-open="flWindow">FL Studio 21</button>
+      <button id="shutdownBtn">关机</button>
+    </div>
+
+    <section id="readmeWindow" class="window small-window" style="left: 190px; top: 70px;">
+      <div class="title-bar">
+        <span>README.txt</span>
+        <button class="close-btn" data-close="readmeWindow">×</button>
+      </div>
+      <div class="window-body paper-body">
+        <h2>欢迎来到已经损坏的桌面。</h2>
+        <p>这里看起来像一台普通电脑，但文件夹里藏着修复 Beiai.exe 的线索。</p>
+        <p>第一、第二枚碎片藏在“不要打开”里。</p>
+        <p>第三枚碎片藏在某个未完成的 FL 工程里。</p>
+        <p>把三枚碎片拼起来，也许可以启动修复程序。</p>
+        <p class="muted">提示：桌面图标单击即可打开。窗口可以拖动标题栏移动。</p>
+      </div>
+    </section>
+
+    <section id="recycleWindow" class="window tiny-window" style="left: 260px; top: 150px;">
+      <div class="title-bar">
+        <span>回收站</span>
+        <button class="close-btn" data-close="recycleWindow">×</button>
+      </div>
+      <div class="window-body paper-body">
+        <h2>回收站是空的。</h2>
+        <p>被删除的不一定真的消失。</p>
+      </div>
+    </section>
+
+    <section id="dontOpenWindow" class="window terminal-window" style="left: 320px; top: 80px;">
+      <div class="title-bar">
+        <span>不要打开</span>
+        <button class="close-btn" data-close="dontOpenWindow">×</button>
+      </div>
+      <div class="window-body terminal-body">
+        <p>&gt; dir /a</p>
+        <p>teto_cache.sys</p>
+        <p>luotianyi_memory.zip</p>
+        <p>未完成歌词_最终版.txt</p>
+        <p>repair_key.log</p>
+        <p>这里真的没有密码.png</p>
+        <br />
+        <p>KEY_FRAGMENT_01 = TETO</p>
+        <p>KEY_FRAGMENT_02 = 31</p>
+        <p>还有一枚碎片不在这里。</p>
+        <p>去找那个最像工程坟场的东西。</p>
+        <p class="blink">_</p>
+      </div>
+    </section>
+
+    <section id="beiaiWindow" class="window terminal-window" style="left: 420px; top: 110px;">
+      <div class="title-bar">
+        <span>北艾.exe</span>
+        <button class="close-btn" data-close="beiaiWindow">×</button>
+      </div>
+      <div class="window-body terminal-body">
+        <h2>BEIAI.EXE 修复程序</h2>
+        <p>检测到修复密钥由三枚碎片组成。</p>
+        <p>请输入完整密钥：</p>
+        <div class="password-row">
+          <input id="passwordInput" type="text" autocomplete="off" spellcheck="false" placeholder="repair key" />
+          <button id="checkPasswordBtn">确认</button>
+        </div>
+        <p id="passwordMessage" class="error-text"></p>
+      </div>
+    </section>
+
+    <section id="unnamedWindow" class="window medium-window" style="left: 210px; top: 210px;">
+      <div class="title-bar">
+        <span>未命名工程</span>
+        <button class="close-btn" data-close="unnamedWindow">×</button>
+      </div>
+      <div class="window-body paper-body">
+        <h2>工程文件已损坏</h2>
+        <p>BPM：?</p>
+        <p>声库：重音テト / 洛天依 / ???</p>
+        <div class="fake-spectrum" aria-label="假的音频可视化频谱">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="muted">频谱没有同步音乐，它只是在假装自己很懂。</p>
+      </div>
+    </section>
+
+    <section id="flWindow" class="window fl-window" style="left: 170px; top: 40px;">
+      <div class="title-bar">
+        <span>FL Studio 21 - lost-life damaged session</span>
+        <button class="close-btn" data-close="flWindow">×</button>
+      </div>
+      <div class="window-body fl-body">
+        <div class="fl-menu">
+          <span>FILE</span>
+          <span>EDIT</span>
+          <span>ADD</span>
+          <span>PATTERNS</span>
+          <span>VIEW</span>
+          <span>OPTIONS</span>
+          <span>TOOLS</span>
+          <span>HELP</span>
+        </div>
+
+        <div class="fl-transport">
+          <button>▶</button>
+          <button>■</button>
+          <button>●</button>
+          <div class="fl-display">BPM 128.000</div>
+          <div class="fl-display">00:31:00</div>
+          <div class="fl-display glitch-mini">CPU: 404%</div>
+        </div>
+
+        <div class="fl-toolbar">
+          <span>Playlist</span>
+          <span>Channel rack</span>
+          <span>Piano roll</span>
+          <span>Mixer</span>
+          <span>Browser</span>
+        </div>
+
+        <div class="fl-main">
+          <aside class="fl-browser">
+            <h3>Browser</h3>
+            <p class="folder-title">Unfinished Projects</p>
+            <button class="project-btn" data-project="未命名工程_最终版_真最终版.flp">未命名工程_最终版_真最终版.flp</button>
+            <button class="project-btn" data-project="teto_cache_31.flp">teto_cache_31.flp</button>
+            <button class="project-btn" data-project="luotianyi_memory.zip.flp">luotianyi_memory.zip.flp</button>
+            <button class="project-btn" data-project="lost-life_theme_demo.flp">lost-life_theme_demo.flp</button>
+            <button class="project-btn" data-project="不要打开_真的不要打开.flp">不要打开_真的不要打开.flp</button>
+          </aside>
+
+          <main class="fl-playlist">
+            <div class="track-row"><span>Track 1</span><div class="clip clip-a" style="left: 70px; width: 160px;">piano_idea.wav</div></div>
+            <div class="track-row"><span>Track 2</span><div class="clip clip-b" style="left: 180px; width: 130px;">vocal_teto</div></div>
+            <div class="track-row"><span>Track 3</span><div class="clip clip-c" style="left: 90px; width: 210px;">lyrics_final.txt</div></div>
+            <div class="track-row"><span>Track 4</span><div class="clip clip-d" style="left: 330px; width: 120px;">noise</div></div>
+            <div class="track-row"><span>Track 5</span><div class="clip clip-e" style="left: 245px; width: 170px;">memory_pad</div></div>
+            <div class="track-row"><span>Track 6</span></div>
+            <div class="track-row"><span>Track 7</span><div class="clip clip-f" style="left: 120px; width: 90px;">31</div></div>
+            <div class="track-row"><span>Track 8</span></div>
+          </main>
+        </div>
+
+        <div id="flStatus" class="fl-status">
+          状态：没有打开工程。空气里有一种“马上就写完”的错觉。
+        </div>
+      </div>
+    </section>
+
+    <section id="endingWindow" class="window ending-window" style="left: 360px; top: 120px;">
+      <div class="title-bar">
+        <span>修复完成</span>
+        <button class="close-btn" data-close="endingWindow">×</button>
+      </div>
+      <div class="window-body terminal-body ending-body">
+        <h2>修复完成。</h2>
+        <p>当前用户：你</p>
+        <p>状态：活人微死</p>
+        <br />
+        <p>Beiai.exe 没有被修复。</p>
+        <p>它只是成功把你接入了系统。</p>
+        <p class="blink">_</p>
+      </div>
+    </section>
+  </div>
+
+  <footer id="taskbar">
+    <button id="startBtn">开始</button>
+    <div id="taskTitle">lost-life</div>
+    <div id="clock">00:00</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
